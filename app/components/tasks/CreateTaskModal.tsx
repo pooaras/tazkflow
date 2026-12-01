@@ -1,18 +1,25 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Link2, Paperclip, Plus, X } from "lucide-react";
 import {
   TASK_CATEGORIES,
   TASK_PRIORITIES,
+  TASK_STATUSES,
   TEAM_MEMBERS,
 } from "../../constants/tasks";
 import { CreateTaskPayload } from "../../hooks/useTasks";
-import { TaskAttachment, TaskItem, TaskPriority } from "../../types/task";
+import {
+  TaskAttachment,
+  TaskItem,
+  TaskPriority,
+  TaskStatus,
+} from "../../types/task";
 import { formatFileSize } from "../../utils/taskUtils";
 
 interface CreateTaskModalProps {
   isOpen: boolean;
+  defaultStatus?: TaskStatus;
   existingTasks: TaskItem[];
   onClose: () => void;
   onCreate: (payload: CreateTaskPayload) => void;
@@ -20,6 +27,7 @@ interface CreateTaskModalProps {
 
 export default function CreateTaskModal({
   isOpen,
+  defaultStatus = "Todo",
   existingTasks,
   onClose,
   onCreate,
@@ -30,12 +38,19 @@ export default function CreateTaskModal({
   const [categorySearch, setCategorySearch] = useState("");
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [priority, setPriority] = useState<TaskPriority>("Medium");
+  const [status, setStatus] = useState<TaskStatus>(defaultStatus);
   const [assigneeId, setAssigneeId] = useState<string>("");
   const [parentTaskId, setParentTaskId] = useState<string>("");
   const [attachments, setAttachments] = useState<TaskAttachment[]>([]);
   const [error, setError] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setStatus(defaultStatus);
+    }
+  }, [isOpen, defaultStatus]);
 
   const filteredCategories = useMemo(() => {
     if (!categorySearch.trim()) return TASK_CATEGORIES;
@@ -89,6 +104,7 @@ export default function CreateTaskModal({
       description,
       category,
       priority,
+      status,
       assigneeId: assigneeId || null,
       parentTaskId: parentTaskId || null,
       attachments,

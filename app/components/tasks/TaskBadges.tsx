@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Flag } from "lucide-react";
 import { TaskPriority, TaskStatus } from "../../types/task";
 
 export function PriorityBadge({
@@ -10,15 +11,35 @@ export function PriorityBadge({
   priority: TaskPriority;
   compact?: boolean;
 }) {
-  const padding = compact ? "px-2.5 py-0.5" : "px-3 py-1";
-  const dotSize = compact ? "w-1.5 h-1.5" : "w-2 h-2";
+  if (compact) {
+    if (priority === "High") {
+      return (
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#FEECEF] text-[#D9435E]">
+          <Flag size={10} className="fill-[#D9435E] text-[#D9435E]" />
+          High Priority
+        </span>
+      );
+    }
+    if (priority === "Medium") {
+      return (
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#FEF6E6] text-[#D9822B]">
+          <Flag size={10} className="fill-[#D9822B] text-[#D9822B]" />
+          Medium Priority
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#E8FAF3] text-[#1D9E6C]">
+        <Flag size={10} className="fill-[#1D9E6C] text-[#1D9E6C]" />
+        Low Priority
+      </span>
+    );
+  }
 
   if (priority === "High") {
     return (
-      <span
-        className={`inline-flex items-center gap-1.5 ${padding} rounded-lg text-xs font-semibold bg-[#fef2f2] text-[#e11d48]`}
-      >
-        <span className={`${dotSize} rounded-full bg-[#e11d48] shrink-0`} />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#FEECEF] text-[#D9435E]">
+        <Flag size={12} className="fill-[#D9435E] text-[#D9435E]" />
         High
       </span>
     );
@@ -26,20 +47,16 @@ export function PriorityBadge({
 
   if (priority === "Medium") {
     return (
-      <span
-        className={`inline-flex items-center gap-1.5 ${padding} rounded-lg text-xs font-semibold bg-[#fff7ed] text-[#c2410c]`}
-      >
-        <span className={`${dotSize} rounded-full bg-[#ea580c] shrink-0`} />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#FEF6E6] text-[#D9822B]">
+        <Flag size={12} className="fill-[#D9822B] text-[#D9822B]" />
         Medium
       </span>
     );
   }
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 ${padding} rounded-lg text-xs font-semibold bg-[#eef4ff] text-[#2563eb]`}
-    >
-      <span className={`${dotSize} rounded-full bg-[#2563eb] shrink-0`} />
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#E8FAF3] text-[#1D9E6C]">
+      <Flag size={12} className="fill-[#1D9E6C] text-[#1D9E6C]" />
       Low
     </span>
   );
@@ -49,37 +66,37 @@ export function StatusBadge({ status }: { status: TaskStatus }) {
   switch (status) {
     case "Todo":
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B]">
-          <span className="w-2 h-2 rounded-full bg-[#64748B] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">
+          <span className="w-2 h-2 rounded-full bg-slate-500 shrink-0" />
           Todo
         </span>
       );
     case "In Progress":
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#EFF6FF] text-[#2563EB]">
-          <span className="w-2 h-2 rounded-full bg-[#2563EB] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-600">
+          <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
           In Progress
         </span>
       );
     case "In Review":
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#FEFCE8] text-[#A16207]">
-          <span className="w-2 h-2 rounded-full bg-[#CA8A04] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700">
+          <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
           In Review
         </span>
       );
     case "Done":
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
-          <span className="w-2 h-2 rounded-full bg-[#059669] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-600">
+          <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
           Done
         </span>
       );
     case "Archived":
     default:
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-[#F8FAFC] text-[#94A3B8] border border-slate-200/80">
-          <span className="w-2 h-2 rounded-full bg-[#94A3B8] shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-50 text-slate-400 border border-slate-200/80">
+          <span className="w-2 h-2 rounded-full bg-slate-400 shrink-0" />
           Archived
         </span>
       );

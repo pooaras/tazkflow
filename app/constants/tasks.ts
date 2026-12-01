@@ -29,9 +29,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const CURRENT_USER: TeamMember = TEAM_MEMBERS[0];
 
-const now = new Date();
-const daysAgo = (d: number) => new Date(now.getTime() - d * 86400000).toISOString();
-
 export const INITIAL_TASKS: TaskItem[] = [
   {
     id: "TSK-1001",
@@ -43,8 +40,8 @@ export const INITIAL_TASKS: TaskItem[] = [
     category: "Design",
     assignee: TEAM_MEMBERS[3],
     reporter: TEAM_MEMBERS[0],
-    createdAt: daysAgo(3),
-    updatedAt: daysAgo(1),
+    createdAt: "2026-11-28T09:30:00.000Z",
+    updatedAt: "2026-11-30T14:15:00.000Z",
     parentTaskId: null,
     attachments: [],
     comments: [
@@ -53,14 +50,14 @@ export const INITIAL_TASKS: TaskItem[] = [
         author: "Alex Rivera",
         authorRole: "Product Lead",
         message: "Make sure the drag overlay tilts slightly and highlights the target column.",
-        createdAt: daysAgo(2),
+        createdAt: "2026-11-29T11:00:00.000Z",
       },
       {
         id: "c-2",
         author: "Samira Khan",
         authorRole: "UI/UX Designer",
         message: "Added ring highlight and smooth card elevation on drag.",
-        createdAt: daysAgo(1),
+        createdAt: "2026-11-30T14:15:00.000Z",
       },
     ],
   },
@@ -74,8 +71,8 @@ export const INITIAL_TASKS: TaskItem[] = [
     category: "Feature",
     assignee: TEAM_MEMBERS[1],
     reporter: TEAM_MEMBERS[0],
-    createdAt: daysAgo(2),
-    updatedAt: daysAgo(2),
+    createdAt: "2026-11-29T08:00:00.000Z",
+    updatedAt: "2026-11-29T08:00:00.000Z",
     parentTaskId: null,
     attachments: [],
     comments: [
@@ -84,7 +81,7 @@ export const INITIAL_TASKS: TaskItem[] = [
         author: "Alex Rivera",
         authorRole: "Product Lead",
         message: "Keep the filter count badge visible on the Filters button.",
-        createdAt: daysAgo(2),
+        createdAt: "2026-11-29T08:00:00.000Z",
       },
     ],
   },
@@ -98,8 +95,8 @@ export const INITIAL_TASKS: TaskItem[] = [
     category: "Bug",
     assignee: TEAM_MEMBERS[2],
     reporter: TEAM_MEMBERS[1],
-    createdAt: daysAgo(5),
-    updatedAt: daysAgo(0),
+    createdAt: "2026-11-26T12:00:00.000Z",
+    updatedAt: "2026-12-01T08:30:00.000Z",
     parentTaskId: "TSK-1001",
     attachments: [],
     comments: [
@@ -108,7 +105,7 @@ export const INITIAL_TASKS: TaskItem[] = [
         author: "Jordan Patel",
         authorRole: "Backend Engineer",
         message: "Updated modal container overflow and tested on mobile & desktop.",
-        createdAt: daysAgo(0),
+        createdAt: "2026-12-01T08:30:00.000Z",
       },
     ],
   },
@@ -122,8 +119,8 @@ export const INITIAL_TASKS: TaskItem[] = [
     category: "Engineering",
     assignee: TEAM_MEMBERS[1],
     reporter: TEAM_MEMBERS[0],
-    createdAt: daysAgo(7),
-    updatedAt: daysAgo(4),
+    createdAt: "2026-11-24T10:00:00.000Z",
+    updatedAt: "2026-11-27T16:45:00.000Z",
     parentTaskId: null,
     attachments: [],
     comments: [
@@ -132,7 +129,7 @@ export const INITIAL_TASKS: TaskItem[] = [
         author: "Maya Chen",
         authorRole: "Frontend Engineer",
         message: "Done! Added useTasks hook with localStorage sync.",
-        createdAt: daysAgo(4),
+        createdAt: "2026-11-27T16:45:00.000Z",
       },
     ],
   },

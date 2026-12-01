@@ -17,6 +17,7 @@ export interface CreateTaskPayload {
   description: string;
   category: string;
   priority: TaskPriority;
+  status?: TaskStatus;
   assigneeId: string | null;
   parentTaskId?: string | null;
   attachments?: TaskAttachment[];
@@ -62,7 +63,7 @@ export function useTasks() {
       id: `TSK-${numericId}`,
       title: payload.title.trim(),
       description: payload.description.trim(),
-      status: "Todo",
+      status: payload.status || "Todo",
       priority: payload.priority,
       category: payload.category || "General",
       assignee,
